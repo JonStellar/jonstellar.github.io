@@ -40,10 +40,10 @@ h1{font-size:clamp(34px,10.4vw,46px);line-height:1;font-weight:400;margin:4px 0 
 .baja{width:calc(100% + 40px);margin:0 -20px;background:var(--mesa);color:#fff;display:flex;gap:10px;align-items:center;justify-content:center;min-height:54px;font-size:21px;transition:transform .16s var(--sale)}
 .baja svg{width:24px;fill:none;stroke:var(--menta);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;animation:cae .8s ease-in-out infinite alternate}
 @keyframes cae{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
-.jon{position:relative;width:min(88vw,360px,calc((100svh - 402px)*.96));min-width:240px;aspect-ratio:470/490;margin-top:0;overflow:hidden;overflow:clip;container-type:inline-size}
+.jon{position:relative;width:min(88vw,360px,calc((100svh - var(--resto,432px))*.887));min-width:210px;aspect-ratio:470/530;margin-top:0;overflow:hidden;overflow:clip;container-type:inline-size}
 .jon img{position:absolute;left:0;top:0;width:100%;height:auto;display:block;user-select:none}
 .cuerpo{transform-origin:50% 100%;animation:respira 3.6s ease-in-out infinite alternate}
-.cabeza{position:absolute;inset:0;transform-origin:49.5% 80%;animation:mece 4.4s ease-in-out infinite alternate}
+.cabeza{position:absolute;left:0;top:0;width:100%;aspect-ratio:470/490;transform-origin:49.5% 80%;animation:mece 4.4s ease-in-out infinite alternate}
 @keyframes respira{from{transform:none}to{transform:scaleY(1.018)}}
 @keyframes mece{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
 .tele{position:absolute;left:18.3%;top:40.1%;width:62.8%;height:47.5%;padding:0;border:0;background:none;border-radius:8.5cqw;overflow:hidden;overflow:clip;cursor:pointer;touch-action:manipulation}
@@ -55,16 +55,16 @@ h1{font-size:clamp(34px,10.4vw,46px);line-height:1;font-weight:400;margin:4px 0 
 .tele .cara,.tele .marca{opacity:0;fill:none;stroke:#7d7355;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
 .tele[data-ve=cara] .cara,.tele[data-ve=marca] .marca{opacity:1}
 .marca{padding:15%}.marca path{fill:#7d7355;stroke:none}
-.son{position:absolute;left:18%;top:88%;width:63%;height:10%;display:flex;align-items:center;justify-content:center;gap:2.200cqw;padding:0;border:0;background:none;color:var(--trazo);font:inherit;font-size:max(16px,5.600cqw);line-height:1;cursor:pointer;touch-action:manipulation}
-.son::after{content:"";position:absolute;inset:-8px 0}
+.son{position:absolute;left:18%;top:88%;width:63%;height:10%;display:flex;align-items:center;justify-content:center;gap:2.200cqw;padding:0;border:0;background:none;color:var(--trazo);font:inherit;font-size:max(15px,5.100cqw);line-height:1;cursor:pointer;touch-action:manipulation}
+.son::after{content:"";position:absolute;inset:-12px 0}
 .son>*{position:relative;z-index:1}
 .son[hidden]{display:none}
-.son .boc{width:7.200cqw;height:7.200cqw;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}
+.son .boc{width:6.400cqw;height:6.400cqw;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}
 .son .bocina{fill:currentColor}.son .si{display:none}
-.son i{width:14.500cqw;height:7.600cqw;border-radius:9cqw;background:#7F969E;border:.9cqw solid currentColor;position:relative;transition:background-color .2s}
-.son i svg{position:absolute;left:-1.100cqw;top:-2cqw;width:9.800cqw;height:9.800cqw;fill:#DCE5E6;stroke:currentColor;stroke-width:2.300;stroke-linejoin:round;transition:transform .26s var(--sale),fill .2s}
+.son i{width:12.400cqw;height:6cqw;border-radius:9cqw;background:#7F969E;border:.9cqw solid currentColor;position:relative;transition:background-color .2s}
+.son i svg{position:absolute;left:-.700cqw;top:-1.500cqw;width:7.200cqw;height:7.200cqw;fill:#DCE5E6;stroke:currentColor;stroke-width:2.300;stroke-linejoin:round;transition:transform .26s var(--sale),fill .2s}
 .son[aria-checked=true] i{background:var(--menta)}
-.son[aria-checked=true] i svg{transform:translateX(5.300cqw) rotate(72deg);fill:var(--oro)}
+.son[aria-checked=true] i svg{transform:translateX(4.900cqw) rotate(72deg);fill:var(--oro)}
 .son[aria-checked=true] .si{display:block}.son[aria-checked=true] .no{display:none}
 .son:active i svg{scale:.86}
 .ondas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--trazo);stroke-width:7;stroke-linecap:round;opacity:0;transition:opacity .2s}
@@ -74,7 +74,7 @@ h1{font-size:clamp(34px,10.4vw,46px);line-height:1;font-weight:400;margin:4px 0 
 @keyframes onda{from{transform:scale(.72)}to{transform:scale(1.04)}}
 .suena .cabeza{animation-duration:.95s}
 .ojos{transform-origin:146px 112px}
-.cintillo{width:calc(100% + 40px);margin:0 -20px;background:var(--aire);color:#fff;padding:11px 20px 13px;position:relative}
+.cintillo{width:calc(100% + 40px);margin:0 -20px;background:var(--aire);color:#fff;padding:18px 20px 18px;position:relative}
 .cintillo[hidden],.cintillo [hidden]{display:none}
 @keyframes pasa{from{transform:translateX(-28px)}}
 .ver{animation:pasa .6s var(--sale) backwards;display:grid;grid-template-columns:52px 1fr;gap:0 14px;align-items:center;text-align:left;min-height:70px}
@@ -83,7 +83,7 @@ h1{font-size:clamp(34px,10.4vw,46px);line-height:1;font-weight:400;margin:4px 0 
 .ver span{font-size:16px;line-height:1.2;display:block;color:var(--crema)}
 .ver b{font-size:23px;line-height:1.08;display:block;text-wrap:balance}
 .ver:active svg{animation:none;transform:scale(.86)}
-.donde{display:flex;gap:8px;margin-top:9px}
+.donde{display:flex;gap:8px;margin-top:15px}
 .donde a{flex:1 1 auto;padding:0 6px;display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;border-radius:14px;background:#8F1C25;font-size:17px;transition:transform .16s var(--sale),background-color .16s}
 .donde a:first-child{background:var(--crema);color:var(--tinta)}
 .donde svg{width:20px;height:20px;fill:currentColor;flex:none}
@@ -117,7 +117,7 @@ body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-heigh
 .logo{width:min(17vw,210px)}
 h1{font-size:clamp(46px,5.6vw,88px);margin-top:4px}
 .foro p{font-size:21px}
-.jon{width:min(40vw,calc((100svh - 462px)*.96))}
+.jon{width:min(40vw,calc((100svh - 470px)*.887))}
 .cintillo{width:calc(100% + 64px);margin-inline:-32px;padding:16px 32px 20px}.ver{grid-template-columns:72px 1fr;gap:0 22px}.ver svg{width:72px;height:72px}.ver span{font-size:20px}.ver b{font-size:clamp(27px,2.5vw,36px)}.donde{margin-top:12px}.donde a{font-size:19px}
 @media(hover:hover){.donde a:hover{background:#74131B}.donde a:first-child:hover{background:var(--oro)}}
 .mesa{padding:32px clamp(24px,4vw,64px);display:grid;align-content:center}
@@ -126,6 +126,7 @@ h1{font-size:clamp(46px,5.6vw,88px);margin-top:4px}
 .txt{padding:16px 24px 18px}.txt b{font-size:32px}.txt span{font-size:19px}
 }
 @media(min-width:860px) and (max-height:820px){.mesa{padding-block:18px}.mesa ul{gap:8px}.fila{min-height:58px}.fila b{font-size:25px}.foto{aspect-ratio:16/5}.txt{padding-block:10px 12px}.txt b{font-size:27px}.fin{margin-top:14px}}
+@media(max-width:859px) and (max-height:720px){.jon{--resto:416px}.cintillo{padding-block:13px}.donde{margin-top:11px}}
 @media(max-width:350px){.donde svg{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -182,7 +183,7 @@ const anuncia=(v,k)=>{if(puesto===v)return;puesto=v;const antes=!cinta.hidden;
  /* TikTok primero; YouTube solo aparece cuando el video ya salio ahi */
  const u={tt:v[4]&&'https://www.tiktok.com/@jonstellarr/video/'+v[4],ig:v[5]&&'https://www.instagram.com/reel/'+v[5]+'/',yt:v[1]&&new Date(v[6])<=Date.now()&&'https://www.youtube.com/shorts/'+v[1]};
  for(const n in u){$(n).hidden=!u[n];if(u[n])$(n).href=u[n]}$('ver').href=u.tt||u.yt||u.ig;
- $('cual').textContent=k?'También en mi canal':'Mira mi último video';$('titulo').textContent=v[2];cinta.hidden=false;
+ $('cual').textContent=k?'También en mi canal':'Mira mi último video';$('titulo').textContent=v[2].replace(/ (?=\d+\b)/g,'\u00a0');cinta.hidden=false;
  if(antes&&!calma)$('texto').animate([{transform:'translateX(-28px)',opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.23,1,.32,1)'})};
 const estatica=(ms=280)=>{if(calma)return;tele.classList.add('nieve');const fin=performance.now()+ms;
  const f=()=>{const im=cx.createImageData(40,32);for(let k=0;k<im.data.length;k+=4){const v=Math.random()*255;im.data[k]=im.data[k+1]=im.data[k+2]=v;im.data[k+3]=255}cx.putImageData(im,0,0);
