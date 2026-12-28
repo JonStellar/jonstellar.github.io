@@ -1,4 +1,6 @@
 # Genera index.html. Para cambiar un enlace: editar REDES y correr este archivo.
+# En videos.json: fecha = cuando sale en YouTube; salio = cuando salio en TikTok (si falta, manda fecha);
+# tiktok e instagram = clave de su enlace. TikTok es el destino principal; sin el, se usa YouTube.
 # Con --revisar busca antes los videos nuevos del canal de YouTube.
 from pathlib import Path
 import json,re,sys,hashlib,base64,urllib.request,urllib.error
@@ -18,10 +20,13 @@ REDES=[("TikTok","https://www.tiktok.com/@jonstellarr",TT,"Noticias y directos")
 ("Facebook","https://www.facebook.com/jon.stellarr",FB,"Los videos en tu muro")]
 ic=lambda d:f'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="{d}"/></svg>'
 filas="\n".join(f'<li><a class="fila" href="{u}" target="_blank" rel="noopener noreferrer">{ic(d)}<b>{n}</b><span>{t}</span></a></li>' for n,u,d,t in REDES)
+atajos="".join(f'<a href="{u}" target="_blank" rel="noopener noreferrer" aria-label="{n}">{ic(d)}</a>' for n,u,d in [("Discord",DISCORD,DC)]+[r[:3] for r in REDES])
 P=Path(__file__).parent; RAIZ=P.parent; LISTA=P/"videos.json"
 CANAL="UCmLgvYFHPZZFwxSEHGuQ_KQ"
 videos=json.loads(LISTA.read_text("utf8"))
 limpio=lambda t:re.sub(r"\s+"," ",re.sub(r"#\S+|[^\w\s.,:;¿?¡!()…«»'-]","",t)).strip()
+
+nacio=lambda v:datetime.fromisoformat(v.get("salio") or v["fecha"])
 
 def bajar(u):
     with urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"}),timeout=30) as r: return r.read()
@@ -51,7 +56,7 @@ def revisar(xml=None,ahora=None):
         if not img: continue
         (RAIZ/"clips"/f"{i}.jpg").write_bytes(img)
         videos.append({"id":i,"fecha":e.findtext("a:published","",ns),"titulo":limpio(e.findtext("a:title","",ns))[:90],"imagen":f"clips/{i}.jpg"}); print("nuevo:",i)
-    videos.sort(key=lambda v:datetime.fromisoformat(v["fecha"]))
+    videos.sort(key=nacio)
     LISTA.write_text(json.dumps(videos,ensure_ascii=False,indent=1),"utf8",newline="\n")
     (P/"revisado.txt").write_text(datetime.now(timezone.utc).strftime("%Y-%m")+"\n",newline="\n")
 
@@ -69,8 +74,8 @@ def vigilar():
 if __name__=="__main__":
     if "--vigilar" in sys.argv: vigilar(); sys.exit()
     if "--revisar" in sys.argv: revisar()
-    h=(P/"plantilla.html").read_text("utf8").replace("{{FILAS}}",filas).replace("{{DISCORD}}",DISCORD).replace("{{IC_DISCORD}}",ic(DC))
-    h=h.replace("{{VIDEOS}}",json.dumps([[v["fecha"],v["id"],v["titulo"],v["imagen"]] for v in videos if not v.get("oculto")],ensure_ascii=False).replace("<","\\u003c"))
+    h=(P/"plantilla.html").read_text("utf8").replace("{{FILAS}}",filas).replace("{{ATAJOS}}",atajos).replace("{{DISCORD}}",DISCORD).replace("{{IC_DISCORD}}",ic(DC)).replace("{{IC_TT}}",ic(TT)).replace("{{IC_IG}}",ic(IG)).replace("{{IC_YT}}",ic(YT))
+    h=h.replace("{{VIDEOS}}",json.dumps([[v.get("salio") or v["fecha"],"" if v.get("oculto") else v["id"],v["titulo"],v["imagen"],v.get("tiktok",""),v.get("instagram",""),v["fecha"]] for v in sorted(videos,key=nacio) if v.get("tiktok") or not v.get("oculto")],ensure_ascii=False).replace("<","\\u003c"))
     # Solo puede correr ESTE codigo: su huella va en la politica de seguridad.
     js=re.search(r"<script>(.*?)</script>",h,re.S).group(1)
     h=h.replace("{{HUELLA}}","'sha256-"+base64.b64encode(hashlib.sha256(js.encode()).digest()).decode()+"'")

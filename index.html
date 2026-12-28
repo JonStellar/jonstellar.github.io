@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-pKAG+eVMxGvKgdkiTCYyUUAPdyc4LDIbx6UrJIsycS8='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-0C7Vir2tE/w5QuV5B4emqqr8cCemgxMwsi9jcIs5VjA='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>JonStellar: todos mis canales</title>
 <meta name="claude:search" content="Página de enlaces del creador JonStellar. Su personaje con cabeza de televisor cambia de canal al tocarle la pantalla, y debajo están los botones a Discord, TikTok, Instagram, YouTube, Facebook y Twitch. Fondo amarillo y mesa azul, tipo link in bio.">
@@ -21,24 +21,32 @@
 <link rel="icon" href="img/icono.png">
 <style>
 @font-face{font-family:Lilita;src:url(LilitaOne-Regular.ttf);font-display:swap}
-:root{color-scheme:light;--oro:#FEC750;--mesa:#28415C;--tinta:#080C26;--menta:#75E9D0;--crema:#FAF8D1;--aire:#C92F38;--sale:cubic-bezier(.23,1,.32,1)}
+:root{color-scheme:light;--oro:#FEC750;--mesa:#28415C;--tinta:#080C26;--menta:#75E9D0;--crema:#FAF8D1;--aire:#C92F38;--trazo:#2B4C68;--sale:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--mesa);color:var(--tinta);font:400 17px/1.35 Lilita,"Arial Rounded MT Bold",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
 ::selection{background:var(--menta)}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:4px solid var(--tinta);outline-offset:3px}
 .mesa :focus-visible{outline-color:#fff}
-.foro{background:var(--oro);padding:18px 20px 0;display:grid;justify-items:center;text-align:center;overflow:hidden}
-.logo{width:150px;height:auto;display:block}
-h1{font-size:clamp(31px,8.6vw,38px);line-height:1;font-weight:400;margin:8px 0 6px;text-wrap:balance}
+html{scroll-behavior:smooth}
+.foro{background:var(--oro);padding:12px 20px 0;display:grid;justify-items:center;text-align:center;overflow:hidden;overflow:clip}
+.logo{width:112px;height:auto;display:block}
+h1{font-size:clamp(34px,10.4vw,46px);line-height:1;font-weight:400;margin:4px 0 4px;text-wrap:balance}
 .foro p{margin:0;font-size:17px}
-.jon{position:relative;width:min(62vw,250px);aspect-ratio:470/575;margin-top:2px;overflow:hidden;container-type:inline-size}
+.atajos{display:grid;grid-template-columns:repeat(6,minmax(0,52px));gap:8px;justify-content:center;width:100%;margin-top:12px}
+.atajos a{display:grid;place-items:center;aspect-ratio:1;background:var(--tinta);border-radius:14px;transition:transform .16s var(--sale)}
+.atajos svg{width:54%;fill:var(--crema)}
+.atajos a:active,.baja:active{transform:scale(.95)}
+.baja{width:calc(100% + 40px);margin:0 -20px;background:var(--mesa);color:#fff;display:flex;gap:10px;align-items:center;justify-content:center;min-height:54px;font-size:21px;transition:transform .16s var(--sale)}
+.baja svg{width:24px;fill:none;stroke:var(--menta);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;animation:cae .8s ease-in-out infinite alternate}
+@keyframes cae{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
+.jon{position:relative;width:min(88vw,360px,calc((100svh - 402px)*.96));min-width:240px;aspect-ratio:470/490;margin-top:0;overflow:hidden;overflow:clip;container-type:inline-size}
 .jon img{position:absolute;left:0;top:0;width:100%;height:auto;display:block;user-select:none}
 .cuerpo{transform-origin:50% 100%;animation:respira 3.6s ease-in-out infinite alternate}
 .cabeza{position:absolute;inset:0;transform-origin:49.5% 80%;animation:mece 4.4s ease-in-out infinite alternate}
 @keyframes respira{from{transform:none}to{transform:scaleY(1.018)}}
 @keyframes mece{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
-.tele{position:absolute;left:18.3%;top:34.2%;width:62.8%;height:40.5%;padding:0;border:0;background:none;border-radius:8.5cqw;overflow:hidden;cursor:pointer;touch-action:manipulation}
+.tele{position:absolute;left:18.3%;top:40.1%;width:62.8%;height:47.5%;padding:0;border:0;background:none;border-radius:8.5cqw;overflow:hidden;overflow:clip;cursor:pointer;touch-action:manipulation}
 .tele>*{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
 .tele video,.tele .portada{object-fit:cover;opacity:0}
 .jon .tele .portada{border-radius:inherit;height:100%;animation:deriva 6s ease-in-out infinite alternate}
@@ -47,17 +55,41 @@ h1{font-size:clamp(31px,8.6vw,38px);line-height:1;font-weight:400;margin:8px 0 6
 .tele .cara,.tele .marca{opacity:0;fill:none;stroke:#7d7355;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
 .tele[data-ve=cara] .cara,.tele[data-ve=marca] .marca{opacity:1}
 .marca{padding:15%}.marca path{fill:#7d7355;stroke:none}
+.son{position:absolute;left:18%;top:88%;width:63%;height:10%;display:flex;align-items:center;justify-content:center;gap:2.200cqw;padding:0;border:0;background:none;color:var(--trazo);font:inherit;font-size:max(16px,5.600cqw);line-height:1;cursor:pointer;touch-action:manipulation}
+.son::after{content:"";position:absolute;inset:-8px 0}
+.son>*{position:relative;z-index:1}
+.son[hidden]{display:none}
+.son .boc{width:7.200cqw;height:7.200cqw;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}
+.son .bocina{fill:currentColor}.son .si{display:none}
+.son i{width:14.500cqw;height:7.600cqw;border-radius:9cqw;background:#7F969E;border:.9cqw solid currentColor;position:relative;transition:background-color .2s}
+.son i svg{position:absolute;left:-1.100cqw;top:-2cqw;width:9.800cqw;height:9.800cqw;fill:#DCE5E6;stroke:currentColor;stroke-width:2.300;stroke-linejoin:round;transition:transform .26s var(--sale),fill .2s}
+.son[aria-checked=true] i{background:var(--menta)}
+.son[aria-checked=true] i svg{transform:translateX(5.300cqw) rotate(72deg);fill:var(--oro)}
+.son[aria-checked=true] .si{display:block}.son[aria-checked=true] .no{display:none}
+.son:active i svg{scale:.86}
+.ondas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--trazo);stroke-width:7;stroke-linecap:round;opacity:0;transition:opacity .2s}
+.suena .ondas{opacity:1}
+.ondas g{animation:onda .56s ease-in-out infinite alternate;transform-box:fill-box}
+.ondas g:first-child{transform-origin:100% 50%}.ondas g:last-child{transform-origin:0 50%;animation-delay:-.28s}
+@keyframes onda{from{transform:scale(.72)}to{transform:scale(1.04)}}
+.suena .cabeza{animation-duration:.95s}
 .ojos{transform-origin:146px 112px}
-.cintillo{width:calc(100% + 40px);margin:0 -20px;background:var(--aire);color:#fff;display:grid;grid-template-columns:52px 1fr;gap:0 14px;align-items:center;text-align:left;padding:13px 20px 15px;position:relative;min-height:92px;animation:pasa .6s var(--sale) .35s backwards;transition:background-color .16s}
-.cintillo[hidden]{display:none}
-@keyframes pasa{from{transform:translateX(-100%)}}
-.cintillo svg{width:52px;height:52px;fill:#fff;animation:late 1.6s ease-in-out infinite alternate;transition:transform .16s var(--sale)}
+.cintillo{width:calc(100% + 40px);margin:0 -20px;background:var(--aire);color:#fff;padding:11px 20px 13px;position:relative}
+.cintillo[hidden],.cintillo [hidden]{display:none}
+@keyframes pasa{from{transform:translateX(-28px)}}
+.ver{animation:pasa .6s var(--sale) backwards;display:grid;grid-template-columns:52px 1fr;gap:0 14px;align-items:center;text-align:left;min-height:70px}
+.ver svg{width:52px;height:52px;fill:#fff;animation:late 1.6s ease-in-out infinite alternate}
 @keyframes late{from{transform:scale(.92)}to{transform:scale(1.04)}}
-.cintillo span{font-size:16px;line-height:1.2;display:block;color:var(--crema)}
-.cintillo b{font-size:23px;line-height:1.08;display:block;text-wrap:balance}
-.cintillo:active{background:#A9232C}
-.cintillo:focus-visible{outline-color:#fff;outline-offset:-6px}
-.mesa{background:var(--mesa);padding:14px 14px 34px}
+.ver span{font-size:16px;line-height:1.2;display:block;color:var(--crema)}
+.ver b{font-size:23px;line-height:1.08;display:block;text-wrap:balance}
+.ver:active svg{animation:none;transform:scale(.86)}
+.donde{display:flex;gap:8px;margin-top:9px}
+.donde a{flex:1 1 auto;padding:0 6px;display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;border-radius:14px;background:#8F1C25;font-size:17px;transition:transform .16s var(--sale),background-color .16s}
+.donde a:first-child{background:var(--crema);color:var(--tinta)}
+.donde svg{width:20px;height:20px;fill:currentColor;flex:none}
+.donde a:active{transform:scale(.95)}
+.cintillo :focus-visible{outline-color:#fff}
+.mesa{background:var(--mesa);padding:6px 14px 34px}
 .mesa ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .disc{display:block;background:var(--menta);border-radius:18px;overflow:hidden;transition:transform .16s var(--sale)}
 .foto{display:block;aspect-ratio:16/6;overflow:hidden}
@@ -81,37 +113,45 @@ b{font-weight:400}
 @media(min-width:860px){
 body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:100svh}
 .foro{padding:32px 32px 0;align-content:space-between;height:100svh;min-height:640px;position:sticky;top:0}
-.logo{width:min(19vw,230px)}
-h1{font-size:clamp(42px,4.9vw,78px);margin-top:4px}
+.atajos,.baja{display:none}
+.logo{width:min(17vw,210px)}
+h1{font-size:clamp(46px,5.6vw,88px);margin-top:4px}
 .foro p{font-size:21px}
-.jon{width:min(29vw,calc((100svh - 440px)*.817))}
-.cintillo{width:calc(100% + 64px);margin-inline:-32px;grid-template-columns:72px 1fr;gap:0 22px;padding:18px 32px 20px;min-height:126px}.cintillo svg{width:72px;height:72px}.cintillo span{font-size:20px}.cintillo b{font-size:clamp(27px,2.5vw,36px)}
-@media(hover:hover){.cintillo:hover{background:#A9232C}}
+.jon{width:min(40vw,calc((100svh - 462px)*.96))}
+.cintillo{width:calc(100% + 64px);margin-inline:-32px;padding:16px 32px 20px}.ver{grid-template-columns:72px 1fr;gap:0 22px}.ver svg{width:72px;height:72px}.ver span{font-size:20px}.ver b{font-size:clamp(27px,2.5vw,36px)}.donde{margin-top:12px}.donde a{font-size:19px}
+@media(hover:hover){.donde a:hover{background:#74131B}.donde a:first-child:hover{background:var(--oro)}}
 .mesa{padding:32px clamp(24px,4vw,64px);display:grid;align-content:center}
 .mesa ul{gap:12px;width:100%;max-width:640px;margin-inline:auto}
 .fila{min-height:74px;padding:0 24px}.fila b{font-size:29px}.fila span{font-size:18px}
 .txt{padding:16px 24px 18px}.txt b{font-size:32px}.txt span{font-size:19px}
 }
 @media(min-width:860px) and (max-height:820px){.mesa{padding-block:18px}.mesa ul{gap:8px}.fila{min-height:58px}.fila b{font-size:25px}.foto{aspect-ratio:16/5}.txt{padding-block:10px 12px}.txt b{font-size:27px}.fin{margin-top:14px}}
+@media(max-width:350px){.donde svg{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="foro">
 <img class="logo entra" style="--i:0" src="img/logo.webp" width="900" height="499" alt="JonStellar">
-<div class="entra" style="--i:1"><h1>Streams y noticias de videojuegos</h1><p>Toca mi pantalla y cambia de canal.</p></div>
+<div class="entra" style="--i:1"><h1>Todas mis redes</h1><p>Streams y noticias de videojuegos</p></div>
+<nav class="atajos entra" style="--i:1" aria-label="Accesos rápidos a mis redes"><a href="https://discord.gg/EgQtrW634t" target="_blank" rel="noopener noreferrer" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a><a href="https://www.tiktok.com/@jonstellarr" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://www.twitch.tv/jonstellarr" target="_blank" rel="noopener noreferrer" aria-label="Twitch"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg></a><a href="https://www.youtube.com/@jonstellarr" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/jon.stellarr" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 0h10a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7zm0 2.2A4.8 4.8 0 0 0 2.2 7v10A4.8 4.8 0 0 0 7 21.800h10a4.800 4.800 0 0 0 4.800-4.800V7A4.800 4.800 0 0 0 17 2.200zM12 5.800a6.200 6.200 0 1 1 0 12.400a6.200 6.200 0 0 1 0-12.400zm0 2.200a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM18.400 4.100a1.500 1.500 0 1 1 0 3a1.500 1.500 0 0 1 0-3z"/></svg></a><a href="https://www.facebook.com/jon.stellarr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></nav>
 <div class="jon entra" style="--i:2">
 <img class="cuerpo" src="img/cuerpo.webp" width="470" height="638" alt="">
 <div class="cabeza"><img src="img/cabeza.webp" width="470" height="638" alt="">
 <button class="tele" id="tele" data-ve="cara" aria-label="Cambiar de canal en la pantalla de Jon">
 <svg class="cara" viewBox="0 0 292 229"><g id="mira"><g class="ojos" id="ojos"></g><g id="boca"></g></g></svg>
 <svg class="marca" viewBox="0 0 24 24"><path id="marca" fill-rule="evenodd" d=""/></svg>
-<video id="clip" muted playsinline loop preload="none"></video><img class="portada" id="portada" alt="">
+<video id="clip" muted playsinline preload="none" disablepictureinpicture></video><img class="portada" id="portada" alt="">
 <canvas id="nieve" width="40" height="32"></canvas>
-</button></div></div>
-<a class="cintillo" id="nuevo" hidden target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24a12 12 0 0 0 0-24zM9 6.500l9 5.500l-9 5.500z"/></svg><div id="texto"><span id="cual"></span><b id="titulo"></b></div></a>
+</button>
+<button class="son" id="son" hidden role="switch" aria-checked="false" aria-label="Sonido"><svg class="boc" viewBox="0 0 24 24" aria-hidden="true"><path class="bocina" d="M3 9v6h4l6 5V4L7 9z"/><path class="no" d="M16.500 9.500l5 5M21.500 9.500l-5 5"/><path class="si" d="M16.500 8.500a5 5 0 0 1 0 7M19 5.500a9 9 0 0 1 0 13"/></svg><span>Sonido</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.800 6 6.500.8-4.800 4.500 1.300 6.500L12 17.100l-5.800 3.200 1.300-6.500L2.700 9.300l6.500-.8z"/></svg></i></button>
+<svg class="ondas" viewBox="0 0 470 490" aria-hidden="true"><g><path d="M94 17a34 34 0 0 0 0 44M76 5a56 56 0 0 0 0 68"/></g><g><path d="M394 17a34 34 0 0 1 0 44M412 5a56 56 0 0 1 0 68"/></g></svg></div>
+</div>
+<div class="cintillo" id="nuevo" hidden><a class="ver" id="ver" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24a12 12 0 0 0 0-24zM9 6.500l9 5.500l-9 5.500z"/></svg><div id="texto"><span id="cual"></span><b id="titulo"></b></div></a>
+<div class="donde" role="group" aria-label="Escoge dónde ver el video"><a id="tt" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a><a id="ig" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 0h10a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7zm0 2.2A4.8 4.8 0 0 0 2.2 7v10A4.8 4.8 0 0 0 7 21.800h10a4.800 4.800 0 0 0 4.800-4.800V7A4.800 4.800 0 0 0 17 2.200zM12 5.800a6.200 6.200 0 1 1 0 12.400a6.200 6.200 0 0 1 0-12.400zm0 2.200a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM18.400 4.100a1.500 1.500 0 1 1 0 3a1.500 1.500 0 0 1 0-3z"/></svg>Instagram</a><a id="yt" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a></div></div>
+<a class="baja" href="#redes">Ir a mis redes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v16M5 12.500l7 7 7-7"/></svg></a>
 </header>
-<main class="mesa">
+<main class="mesa" id="redes">
 <ul>
 <li><a class="disc" href="https://discord.gg/EgQtrW634t" target="_blank" rel="noopener noreferrer"><span class="foto"><img src="img/equipo.webp" width="1600" height="900" alt="JonStellar y su equipo volando por el espacio"></span><span class="txt"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><b>Entra al Discord</b><span>Avisos de directos y gente para jugar</span></span></a></li>
 <li><a class="fila" href="https://www.tiktok.com/@jonstellarr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><b>TikTok</b><span>Noticias y directos</span></a></li>
@@ -138,26 +178,43 @@ const pon=n=>{$('ojos').innerHTML=caras[n][0];$('boca').innerHTML=caras[n][1]};
 pon('normal');
 const canales=['sonic','feliz','minecraft','guino','silksong','sorpresa'];
 /* La tele pasa los 3 videos mas nuevos que ya salieron. La lista la llena armar.py */
-const videos=[["2026-12-28T19:00:00-06:00", "viItIuPAuiw", "Minecraft regala 4 capas: así las consigues", "clips/viItIuPAuiw.mp4"], ["2026-12-29T12:30:00-06:00", "2K87hVL4HOw", "Howard ya parecía salido de Zelda", "clips/2K87hVL4HOw.mp4"], ["2026-12-30T12:30:00-06:00", "VFc2lgP8sX0", "¿Qué hace Ganondorf con Link y Zelda?", "clips/VFc2lgP8sX0.mp4"], ["2026-12-30T18:30:00-06:00", "3oPwXbjL_Bw", "Sonic tenía una banda de rock y la borraron", "clips/3oPwXbjL_Bw.mp4"], ["2026-12-31T12:30:00-06:00", "RscNVOgU96g", "Lo grabaron para Harry Potter y lo borraron", "clips/RscNVOgU96g.mp4"], ["2027-01-01T18:30:00-06:00", "mzkvUQh3l4s", "Este gato de GTA 6 estaba muerto", "clips/mzkvUQh3l4s.mp4"], ["2027-01-02T12:30:00-06:00", "s-u7gmBde54", "¡Devuélvele su melena a Ganondorf!", "clips/s-u7gmBde54.mp4"], ["2027-01-02T18:30:00-06:00", "a2nt3KfDIcc", "A este villano de Silksong lo inventó un fan", "clips/a2nt3KfDIcc.mp4"], ["2027-01-03T12:30:00-06:00", "Dq90D8ByCNw", "¿Que Link hable o calladito se ve más bonito?", "clips/Dq90D8ByCNw.mp4"]],gestos=['feliz','guino','sorpresa'],foto=$('portada'),cinta=$('nuevo');
+const videos=[["2026-12-22T17:06:14-06:00", "VFc2lgP8sX0", "¿Qué hace Ganondorf con Link y Zelda?", "clips/VFc2lgP8sX0.mp4", "7722268623686864134", "DhRMe2KhE-1", "2026-12-30T12:30:00-06:00"], ["2026-12-23T12:49:31-06:00", "2K87hVL4HOw", "Howard ya parecía salido de Zelda", "clips/2K87hVL4HOw.mp4", "7722573555283545364", "DhTTtAjTvA4", "2026-12-29T12:30:00-06:00"], ["2026-12-23T18:30:05-06:00", "s-u7gmBde54", "¡Devuélvele su melena a Ganondorf!", "clips/s-u7gmBde54.mp4", "7722661319807175956", "DhT6UH-BRJe", "2027-01-02T12:30:00-06:00"], ["2026-12-24T14:13:15-06:00", "Dq90D8ByCNw", "¿Que Link hable o calladito se ve más bonito?", "clips/Dq90D8ByCNw.mp4", "7722966217690057990", "DhV_e5-BKzp", "2027-01-03T12:30:00-06:00"], ["2026-12-25T13:10:50-06:00", "RscNVOgU96g", "Lo grabaron para Harry Potter y lo borraron", "clips/RscNVOgU96g.mp4", "7723321219503705345", "DhYf298Bfbl", "2026-12-31T12:30:00-06:00"], ["2026-12-26T12:26:31-06:00", "a2nt3KfDIcc", "A este villano de Silksong lo inventó un fan", "clips/a2nt3KfDIcc.mp4", "7723680884636912902", "Dha_RiCh3AP", "2027-01-02T18:30:00-06:00"], ["2026-12-26T18:15:45-06:00", "viItIuPAuiw", "Minecraft regala 4 capas: así las consigues", "clips/viItIuPAuiw.mp4", "7723770880400133382", "DhbnY-5BWKn", "2026-12-28T19:00:00-06:00"], ["2026-12-27T19:00:55-06:00", "mzkvUQh3l4s", "Este gato de GTA 6 estaba muerto", "clips/mzkvUQh3l4s.mp4", "7724153603795242246", "DheRU1Ahod8", "2027-01-01T18:30:00-06:00"], ["2026-12-28T13:14:25-06:00", "3oPwXbjL_Bw", "Sonic tenía una banda de rock y la borraron", "clips/3oPwXbjL_Bw.mp4", "7724435397576609044", "DhgOXHHh5-V", "2026-12-30T18:30:00-06:00"]],gestos=['feliz','guino','sorpresa'],foto=$('portada'),cinta=$('nuevo');
 let i=-1,reloj,visita=false;
 const recientes=()=>videos.filter(v=>new Date(v[0])<=Date.now()).slice(-3).reverse();
-const anuncia=(v,k)=>{const u='https://www.youtube.com/shorts/'+v[1];if(cinta.href===u)return;const antes=!cinta.hidden;
- cinta.href=u;$('cual').textContent=k?'También en mi canal':'Mira mi último video';$('titulo').textContent=v[2];cinta.hidden=false;
+let puesto;
+const anuncia=(v,k)=>{if(puesto===v)return;puesto=v;const antes=!cinta.hidden;
+ /* TikTok primero; YouTube solo aparece cuando el video ya salio ahi */
+ const u={tt:v[4]&&'https://www.tiktok.com/@jonstellarr/video/'+v[4],ig:v[5]&&'https://www.instagram.com/reel/'+v[5]+'/',yt:v[1]&&new Date(v[6])<=Date.now()&&'https://www.youtube.com/shorts/'+v[1]};
+ for(const n in u){$(n).hidden=!u[n];if(u[n])$(n).href=u[n]}$('ver').href=u.tt||u.yt||u.ig;
+ $('cual').textContent=k?'También en mi canal':'Mira mi último video';$('titulo').textContent=v[2];cinta.hidden=false;
  if(antes&&!calma)$('texto').animate([{transform:'translateX(-28px)',opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.23,1,.32,1)'})};
 const estatica=(ms=280)=>{if(calma)return;tele.classList.add('nieve');const fin=performance.now()+ms;
  const f=()=>{const im=cx.createImageData(40,32);for(let k=0;k<im.data.length;k+=4){const v=Math.random()*255;im.data[k]=im.data[k+1]=im.data[k+2]=v;im.data[k+3]=255}cx.putImageData(im,0,0);
  performance.now()<fin?requestAnimationFrame(f):tele.classList.remove('nieve')};f()};
+const son=$('son'),jon=tele.closest('.jon');let sonido=false;/* siempre empieza apagado */
+const ondas=()=>jon.classList.toggle('suena',sonido&&!clip.paused&&tele.dataset.ve==='video');
+const pinta=()=>{clip.muted=!sonido;son.setAttribute('aria-checked',sonido);ondas()};
 const cara=n=>{clip.pause();pon(n);tele.dataset.ve='cara'};
 const luego=(ms,f)=>{clearTimeout(reloj);reloj=setTimeout(f,ms)};
 const sigue=()=>{const r=recientes();i=(i+1)%Math.max(2,r.length*2);estatica();
  if(i%2||!r.length){cara(gestos[(i>>1)%3]);luego(2600,sigue);return}
- const k=i/2,v=r[k];anuncia(v,k);luego(6500,sigue);
- if(v[3].endsWith('.mp4')){clip.src=v[3];clip.play().then(()=>{if(!visita)tele.dataset.ve='video'}).catch(()=>cara('contento'))}
- else{clip.pause();foto.src=v[3];tele.dataset.ve='foto'}};
+ const k=i/2,v=r[k];anuncia(v,k);
+ if(!v[3].endsWith('.mp4')){clip.pause();foto.src=v[3];tele.dataset.ve='foto';luego(6500,sigue);return}
+ clip.src=v[3];luego(16000,sigue);/* por si el internet se corta a medias */
+ const falla=e=>{if(e.name==='AbortError')return;
+  if(sonido){sonido=false;pinta();clip.play().then(ve,falla);return}/* el telefono no dejo sonar: sigue en silencio */
+  cara('contento');luego(2600,sigue)};
+ const ve=()=>{if(!visita){tele.dataset.ve='video';ondas()}};
+ clip.play().then(ve,falla)};
+clip.onended=()=>{ondas();if(!visita&&!calma)luego(120,sigue);else if(!visita)cara('contento')};
+clip.onplaying=clip.onpause=ondas;
+son.onclick=()=>{sonido=!sonido;pinta();
+ if(sonido&&(clip.paused||tele.dataset.ve!=='video')){visita=false;if(i%2===0)i--;sigue()}};
+son.hidden=!recientes().some(v=>v[3].endsWith('.mp4'));pinta();
 {const r=recientes();if(r.length)anuncia(r[0],0)}
 tele.onclick=()=>{visita=false;sigue();if(calma)clearTimeout(reloj)};
-if(!calma)luego(1500,sigue);
-for(const a of document.querySelectorAll('.mesa a')){
+if(!calma)luego(900,sigue);
+for(const a of document.querySelectorAll('.mesa a,.atajos a')){
  const ver=()=>{if(visita===a)return;visita=a;clearTimeout(reloj);clip.pause();estatica(180);$('marca').setAttribute('d',a.querySelector('path').getAttribute('d'));tele.dataset.ve='marca'};
  const deja=()=>{if(visita!==a)return;visita=false;estatica(180);cara('contento');if(!calma)luego(2600,sigue)};
  a.addEventListener('pointerenter',ver);a.addEventListener('focus',ver);a.addEventListener('pointerleave',deja);a.addEventListener('blur',deja)}
