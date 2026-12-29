@@ -1,0 +1,47 @@
+name: Actualizar pagina
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: pagina
+jobs:
+  pagina:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buscar videos nuevos
+        id: buscar
+        continue-on-error: true
+        run: python3 fuente/armar.py --revisar
+      - name: Armar de todos modos
+        if: steps.buscar.outcome == 'failure'
+        run: python3 fuente/armar.py
+      - name: Guardar si hubo cambios
+        id: guardar
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "cambio=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name "JonStellar"
+          git config user.email "71605897+JonStellar@users.noreply.github.com"
+          git commit -m "Actualizar videos"
+          git push
+          echo "cambio=si" >> "$GITHUB_OUTPUT"
+      - name: Preparar
+        if: github.event_name != 'schedule' || steps.guardar.outputs.cambio == 'si'
+        run: mkdir _site && cp -r index.html LilitaOne-Regular.ttf img clips _site/
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'schedule' || steps.guardar.outputs.cambio == 'si'
+      - uses: actions/deploy-pages@v4
+        if: github.event_name != 'schedule' || steps.guardar.outputs.cambio == 'si'
+      - name: Vigilar enlaces
+        run: python3 fuente/armar.py --vigilar
+      - name: Avisar solo si YouTube lleva muchos dias sin leerse
+        if: steps.buscar.outcome == 'failure'
+        run: grep -qE "$(date +%Y-%m)|$(date -d '-10 days' +%Y-%m)" fuente/revisado.txt
