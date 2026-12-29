@@ -37,11 +37,18 @@ def bajar(u,veces=8):
             if n==veces-1 or getattr(e,"code",500)<500: raise
             time.sleep(4)
 
+def lista_canal():
+    """Dos direcciones oficiales con la misma lista; se turnan porque cada una falla a ratos."""
+    for n in range(24):
+        try: return bajar("https://www.youtube.com/feeds/videos.xml?"+("channel_id="+CANAL if n%2==0 else "playlist_id=UU"+CANAL[2:]),1)
+        except OSError as e: print("intento",n+1,getattr(e,"code",e)); time.sleep(5)
+    sys.exit("YouTube no respondio")
+
 def revisar(xml=None,ahora=None):
     """Lee la lista publica del canal y agrega los videos que falten, con su portada."""
     ns={"a":"http://www.w3.org/2005/Atom","y":"http://www.youtube.com/xml/schemas/2015"}
     ya={v["id"] for v in videos}; ahora=ahora or datetime.now(timezone.utc)
-    lista=ET.fromstring(xml or bajar("https://www.youtube.com/feeds/videos.xml?channel_id="+CANAL)).findall("a:entry",ns)
+    lista=ET.fromstring(xml or lista_canal()).findall("a:entry",ns)
     sale={e.findtext("y:videoId","",ns):datetime.fromisoformat(e.findtext("a:published","",ns)) for e in lista}
     for v in videos:
         f=datetime.fromisoformat(v["fecha"])
