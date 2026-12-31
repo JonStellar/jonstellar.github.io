@@ -6,7 +6,8 @@
   "imagen": "clips/VFc2lgP8sX0.mp4",
   "tiktok": "7722268623686864134",
   "instagram": "DhRMe2KhE-1",
-  "salio": "2026-12-22T17:06:14-06:00"
+  "salio": "2026-12-22T17:06:14-06:00",
+  "oculto": true
  },
  {
   "id": "2K87hVL4HOw",
@@ -78,6 +79,13 @@
   "imagen": "clips/3oPwXbjL_Bw.mp4",
   "tiktok": "7724435397576609044",
   "instagram": "DhgOXHHh5-V",
-  "salio": "2026-12-28T13:14:25-06:00"
+  "salio": "2026-12-28T13:14:25-06:00",
+  "oculto": true
+ },
+ {
+  "id": "4SXm9PvnaK0",
+  "fecha": "2026-12-31T00:30:25+00:00",
+  "titulo": "A mi mundo le queda 1 de pila",
+  "imagen": "clips/4SXm9PvnaK0.jpg"
  }
 ]
